@@ -1,0 +1,21 @@
+# A LagrangeCloud agent that checks a Robinhood Chain contract with Enclaus
+# before another agent interacts with it. Deploy with `lgr deploy` from this folder.
+name: enclaus-contract-check
+harness: claude-code
+model:
+  name: tensorblock/claude-haiku-5-5
+instructions: ./AGENTS.md
+skills: ./skills/
+# The agent needs no platform API, no saved files and no secrets.
+platform_api: false
+persist_files: false
+# The only host the agent calls. harness_downloads lets the harness fetch what it needs for itself.
+egress:
+  allow: [kestrel.enclaus.dev]
+harness_downloads: true
+limits:
+  max_minutes: 5
+  max_cost_usd: 0.25
+improvement:
+  mode: manual
+  success: Reports exactly what the Enclaus check returned for the address, in 3 to 5 plain lines, and never calls a contract safe or audited.
